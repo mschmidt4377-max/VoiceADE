@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-idle: #9ca3af;
+  --color-listening: #22c55e;
+  --color-thinking: #f59e0b;
+  --color-speaking: #3b82f6;
+  --color-error: #ef4444;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@keyframes ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: ring 1.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes peek-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.peek-in {
+  animation: peek-in 120ms ease-out;
+}
+
+.face-canvas {
+  image-rendering: pixelated;
+}
+
+.face-vignette {
+  background: radial-gradient(circle at 48% 47%, transparent 45%, rgb(0 0 0 / 0.35) 100%);
+}

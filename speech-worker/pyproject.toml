@@ -1,0 +1,27 @@
+[project]
+name = "speech-worker"
+version = "0.1.0"
+description = "Local VAD + STT + TTS worker for t3-voice-sidecar (ONNX Runtime only, no torch)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "numpy>=1.26,<3",
+  "huggingface-hub>=0.26",
+  "onnx-asr[hub]>=0.7",
+  "kokoro-onnx>=0.4",
+  "onnxruntime-gpu[cuda,cudnn]>=1.21 ; sys_platform != 'darwin'",
+  "onnxruntime>=1.21 ; sys_platform == 'darwin'",
+]
+
+# nosemgrep: package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown -- the lock file pins versions
+[tool.uv]
+package = false
+# Keep the download cache on the project drive, not the user profile drive.
+cache-dir = ".uv-cache"
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+# kokoro-onnx pins the CPU `onnxruntime` wheel. Both wheels own the same `onnxruntime` module,
+# so installing both silently breaks CUDA. Drop the CPU wheel where the GPU wheel is used.
+override-dependencies = [
+  "onnxruntime>=1.21 ; sys_platform == 'darwin'",
+]

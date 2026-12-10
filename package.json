@@ -1,0 +1,62 @@
+{
+  "name": "t3-voice-sidecar",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "setup": "npm install && uv sync --directory speech-worker",
+    "start": "tauri dev",
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "tauri": "tauri",
+    "orchestrator": "node src-orchestrator/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "smoke": "node src-orchestrator/smoke/run-all.ts",
+    "smoke:health": "node src-orchestrator/smoke/speech-health.ts",
+    "smoke:stop": "node src-orchestrator/smoke/hard-stop.ts",
+    "smoke:transcript": "node src-orchestrator/smoke/transcript.ts",
+    "smoke:roundtrip": "node src-orchestrator/smoke/tool-roundtrip.ts",
+    "smoke:risky": "node src-orchestrator/smoke/risky-prompt.ts",
+    "smoke:gate": "node src-orchestrator/smoke/confirm-gate.ts",
+    "smoke:models": "node src-orchestrator/smoke/model-catalog.ts",
+    "smoke:t3": "node src-orchestrator/smoke/t3-live-read.ts",
+    "smoke:e2e": "node src-orchestrator/smoke/voice-e2e.ts",
+    "smoke:sub": "node src-orchestrator/smoke/subscription.ts",
+    "test:audio": "node --test src/lib/audioRouter.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.330",
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tauri-apps/api": "~2.12.5",
+    "@tauri-apps/plugin-global-shortcut": "^2.4.1",
+    "lucide-react": "^1.77.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "~2.12.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.3.8"
+  }
+}

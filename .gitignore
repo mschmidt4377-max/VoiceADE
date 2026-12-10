@@ -1,0 +1,14 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+speech-worker/.venv/
+speech-worker/models/
+__pycache__/
+speech-worker/.uv-cache/
+
+logs/
+app/
+.build-tmp/
+.npm-cache/
+*.log
